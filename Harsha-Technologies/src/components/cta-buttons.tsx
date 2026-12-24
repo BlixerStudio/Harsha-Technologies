@@ -2,11 +2,12 @@ import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { business } from "@/content/site";
 
 type CTAButtonsProps = {
+  whatsappHref?: string;
   commercial?: boolean;
   className?: string;
 };
 
-export function CTAButtons({ commercial = false, className = "" }: CTAButtonsProps) {
+export function CTAButtons({ whatsappHref = business.whatsappHref, commercial = false, className = "" }: CTAButtonsProps) {
   return (
     <div className={`flex flex-col gap-3 sm:flex-row ${className}`}>
       <a
@@ -18,7 +19,7 @@ export function CTAButtons({ commercial = false, className = "" }: CTAButtonsPro
       </a>
       <a
         className="inline-flex min-h-12 min-w-[160px] items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand-green px-4 py-3 text-sm font-bold text-white shadow-soft transition hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
-        href={business.whatsappHref}
+        href={whatsappHref}
         target="_blank"
         rel="noreferrer"
       >

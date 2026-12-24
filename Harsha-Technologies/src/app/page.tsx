@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Building2, MapPinned, Printer, Wrench } from "lucide-react";
 import { CTAButtons } from "@/components/cta-buttons";
 import { FAQList } from "@/components/faq-list";
-import { HeroSection } from "@/components/hero-section";
+import Image from "next/image";
+import { RepairContact } from "@/components/repair-contact";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceGrid } from "@/components/service-grid";
 import { TrustBar } from "@/components/trust-bar";
@@ -64,9 +65,9 @@ function commercialSegmentHref(segment: string) {
 }
 
 export const metadata: Metadata = pageMetadata({
-  title: "Printer Service and Repair Near Me | Printer Repair Hyderabad",
+  title: "Doorstep Printer Repair in Hyderabad | Harsha Technologies",
   description:
-    "Harsha Technologies offers doorstep printer service and repair near me. Same-day computer printer repair, printer servicing near me, and printer technician support across Hyderabad.",
+    "Call Harsha Technologies in Kukatpally for HP, Canon, Epson and Brother printer repairs at home or work. Ask about same-day visits in your area.",
   path: "/"
 });
 
@@ -77,26 +78,32 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }}
       />
-      <HeroSection
-        title="Printer Repair & Service Center in Hyderabad"
-        description={`Need a printer fix near me or computer printer repair? Harsha Technologies provides doorstep printer service and repair in Hyderabad for homes, offices, and schools from ${business.shortAddress}.`}
-        image="/images/services/printer-repair-hyderabad-temporary.png"
-        imageAlt="Harsha Technologies printer service and repair near me Hyderabad"
-        points={[
-          "Epson, HP, Canon, and Brother printer servicing",
-          "Same-day computer printer repair near me",
-          "Experienced printer technician near me",
-          "Printer repair Hyderabad and surrounding areas"
-        ]}
-        commercial
-      />
+      <section className="bg-brand-soft">
+        <div className="container-page grid items-center gap-8 py-7 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:py-14">
+          <div>
+            <p className="mb-3 flex flex-wrap gap-x-3 text-sm font-bold text-brand-blue">
+              <span>{business.shortAddress}</span><span>{business.hours}</span>
+            </p>
+            <h1 className="text-balance text-4xl font-black tracking-tight text-brand-navy sm:text-5xl lg:text-6xl">
+              Doorstep printer repair in Hyderabad
+            </h1>
+            <p className="mt-4 max-w-xl text-lg leading-7 text-slate-700">
+              We repair HP, Canon, Epson, Brother and more at your home or office. Call with your area to check same-day availability.
+            </p>
+            <RepairContact />
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg shadow-soft">
+            <Image src="/images/services/printer-repair-hyderabad-temporary.png" alt="Printer repair service in Hyderabad" fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          </div>
+        </div>
+      </section>
       <TrustBar />
 
       <section className="section-pad bg-white">
         <div className="container-page">
           <SectionHeading
-            title="Printer services built around urgent calls"
-            text="If you are looking to repair printers near me or need a professional computer printer repair service, we can help. Harsha Technologies is a premier printing repair shop near me offering doorstep printer service repair near me for homes and offices."
+            title="Which printer service do you need?"
+            text="Choose a service below. If you’re unsure what’s wrong, send a photo of the error screen or a sample print on WhatsApp."
           />
           <ServiceGrid />
         </div>
