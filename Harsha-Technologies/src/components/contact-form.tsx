@@ -25,7 +25,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="grid gap-4 rounded-lg border border-line bg-white p-5 shadow-sm" onSubmit={handleSubmit}>
+    <form data-whatsapp-enquiry="" className="grid gap-4 rounded-lg border border-line bg-white p-5 shadow-sm" onSubmit={handleSubmit}>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-bold text-brand-navy">
           Name

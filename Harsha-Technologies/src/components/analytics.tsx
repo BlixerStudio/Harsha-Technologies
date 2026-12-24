@@ -2,8 +2,8 @@
 
 import Script from "next/script";
 
-// GA4 measurement ID — set NEXT_PUBLIC_GA_ID in Vercel env vars to override
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-98YQ31V967";
+// GA4 is configured once by the published Harsha web container.
+const GTM_ID = "GTM-PZ7TNJZ2";
 // Google Ads account that runs the HT-CALL campaign (925-704-9499)
 const ADS_ID = "AW-18050293247";
 // "Website call click" conversion action in that account (ID/label)
@@ -13,10 +13,6 @@ const CALL_CLICK_CONVERSION = "AW-18050293247/9OsPCPDlzJkdEP-7hp9D";
 // records each call and its length. The number must match what the site shows.
 const PHONE_CALL_CONVERSION = "AW-18050293247/CipgCN6znK0dEP-7hp9D";
 const PHONE_DISPLAY_NUMBER = "+91 90634 84335";
-// Previous Ads tag, kept so existing data collection is not interrupted.
-// It is not the account running HT-CALL; remove once confirmed unused.
-const LEGACY_ADS_ID = "AW-10854028175";
-
 export function Analytics() {
   return (
     <>
@@ -35,12 +31,6 @@ export function Analytics() {
         }}
       />
 
-      {/* Load the gtag library once using the GA4 ID */}
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        strategy="afterInteractive"
-      />
-
       {/* Initialise GA4 + Google Ads and set up conversion event listeners */}
       <Script
         id="gtag-init"
@@ -49,14 +39,11 @@ export function Analytics() {
           __html: `
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
             gtag('js', new Date());
-
-            // GA4
-            gtag('config', '${GA_ID}', { send_page_view: true });
 
             // Google Ads — links this site to the HT-CALL Ads account
             gtag('config', '${ADS_ID}');
-            gtag('config', '${LEGACY_ADS_ID}');
 
             // Google forwarding number for ad visitors (website call tracking)
             gtag('config', '${PHONE_CALL_CONVERSION}', {
@@ -72,6 +59,13 @@ export function Analytics() {
               }
             });
 
+            // A submitted WhatsApp enquiry opens a chat, not a delivered lead.
+            document.addEventListener('submit', function(e) {
+              if (e.target.matches('form[data-whatsapp-enquiry]')) {
+                gtag('event', 'whatsapp_click', { cta_location: 'contact_form' });
+              }
+            });
+
             // WhatsApp click → GA4 event (no Ads conversion action exists for it yet)
             document.addEventListener('click', function(e) {
               var el = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
@@ -82,6 +76,8 @@ export function Analytics() {
           `,
         }}
       />
+      <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`} strategy="afterInteractive" />
     </>
   );
 }
